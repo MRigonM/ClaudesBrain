@@ -1,0 +1,9 @@
+# Obsidian machine-specific app state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# OS cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
