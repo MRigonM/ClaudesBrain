@@ -35,7 +35,7 @@ if ! grep -q "$MARKER" "$CH/CLAUDE.md" 2>/dev/null; then
 My second-brain vault is at $path
 Read from it when I ask about past decisions, patterns, or context.
 
-I drive it with three skills: \`/ffind <project>\` at the start of a work session, \`/ssave\` at the end, \`/wworld\` for the big picture. Their master copies live in the vault and its \`.claude/scripts/pc-sync.sh\` installs them, so all my PCs stay the same. Each project's current state is in \`Projects/<Folder>/state.md\`. Don't preload \`index.md\` (a catalog for locating notes). The vault's own \`CLAUDE.md\` holds its note conventions.
+I drive it with my own skills: \`/ffind <project>\` at the start of a work session, \`/ssave\` at the end, \`/wworld\` for the big picture, and \`/nnext\` / \`/nnative\` for building. Their master copies live in the vault and its \`.claude/scripts/pc-sync.sh\` installs them, so all my PCs stay the same. Each project's current state is in \`Projects/<Folder>/state.md\`. Don't preload \`index.md\` (a catalog for locating notes). The vault's own \`CLAUDE.md\` holds its note conventions.
 EOF
     echo "UPDATED: CLAUDE.md (Second Brain section added, vault at $path)"
   fi

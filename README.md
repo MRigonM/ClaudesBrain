@@ -10,11 +10,20 @@ A git-synced [Obsidian](https://obsidian.md)-style vault that gives [Claude Code
 
 Say **"go deeper"** after `/ffind` and Claude opens the older session logs, decisions and bugs.
 
+Two more skills are for **building**. They sit on top of the [superpowers](https://github.com/obra/superpowers) plugin's brainstorming and writing-plans skills:
+
+| Command | What it does |
+|---|---|
+| `/nnative [plan]` | Implements an approved plan: **one Haiku agent per task**, Claude checks every result itself, then **one fresh Opus agent reviews the whole branch** and Claude fixes the serious findings test-first. Never merges or pushes without you. |
+| `/nnext` | The automated mode, for a project with a **general spec** (one design of the whole project, in steps). Claude finds and explains the next step and waits for your go. Then Claude and a second Opus agent brainstorm it, write the spec (listing every call Claude made without you), get a **fresh** Opus review, write the plan, get another fresh review, and run `/nnative`. You check the result at the end. |
+
+The usual guided way still works without them: say "brainstorm …", answer the questions, approve the spec and the plan, then `/nnative`. See `Knowledge/how-i-build-a-feature.md`, and add your project exceptions there.
+
 The vault is written **for Claude to read**, not for you to maintain. You rarely open the notes yourself; you ask Claude.
 
 ## Setup (once per PC)
 
-You need [Claude Code](https://claude.com/claude-code), git, and bash (on Windows, **Git Bash**, which comes with Git for Windows). Obsidian is optional; it's just a nice viewer for the notes.
+You need [Claude Code](https://claude.com/claude-code), git, and bash (on Windows, **Git Bash**, which comes with Git for Windows). For `/nnext` and `/nnative`, also install the [superpowers](https://github.com/obra/superpowers) plugin. Obsidian is optional; it's just a nice viewer for the notes.
 
 1. **Get your own private copy.** On GitHub, click **Use this template** → create a **private** repository. Or clone this repo and point `origin` at your own private repo. Your vault will hold your project notes, so keep it private.
 2. **Clone it** wherever you like, e.g. `~/second-brain`:
@@ -26,7 +35,7 @@ You need [Claude Code](https://claude.com/claude-code), git, and bash (on Window
    cd ~/second-brain
    bash .claude/scripts/pc-sync.sh
    ```
-   This copies `/ffind`, `/ssave` and `/wworld` into `~/.claude/skills/`. It also adds a short `## Second Brain` section to `~/.claude/CLAUDE.md` that tells Claude where your vault is.
+   This copies the five skills (`/ffind`, `/ssave`, `/wworld`, `/nnext`, `/nnative`) into `~/.claude/skills/`. It also adds a short `## Second Brain` section to `~/.claude/CLAUDE.md` that tells Claude where your vault is.
 4. **Fill in your facts.** Start Claude Code **in the vault folder** and say *"set up my second brain"*. Claude asks your name, timezone, role and repo URL, and fills `CRITICAL_FACTS.md`. (Or edit the `<fill in>` lines yourself.)
 5. **Start a new Claude Code session** (skills load at session start) in any project folder, and work.
 
@@ -76,7 +85,7 @@ You need [Claude Code](https://claude.com/claude-code), git, and bash (on Window
 My second-brain vault is at <your vault path>
 Read from it when I ask about past decisions, patterns, or context.
 
-I drive it with three skills: `/ffind <project>` at the start of a work session, `/ssave` at the end, `/wworld` for the big picture. Their master copies live in the vault and its `.claude/scripts/pc-sync.sh` installs them, so all my PCs stay the same. Each project's current state is in `Projects/<Folder>/state.md`. Don't preload `index.md` (a catalog for locating notes). The vault's own `CLAUDE.md` holds its note conventions.
+I drive it with my own skills: `/ffind <project>` at the start of a work session, `/ssave` at the end, `/wworld` for the big picture, and `/nnext` / `/nnative` for building. Their master copies live in the vault and its `.claude/scripts/pc-sync.sh` installs them, so all my PCs stay the same. Each project's current state is in `Projects/<Folder>/state.md`. Don't preload `index.md` (a catalog for locating notes). The vault's own `CLAUDE.md` holds its note conventions.
 ```
 
 ## Layout
@@ -92,6 +101,6 @@ Dev Logs/              one log per session (+ Activity Archive/)
 Knowledge/             reusable patterns across projects
 Inbox/                 raw dumps, emptied each session
 Templates/             Dev Log.md, Project/
-.claude/global-skills/ ffind · ssave · wworld (the masters)
+.claude/global-skills/ ffind · ssave · wworld · nnext · nnative (the masters)
 .claude/scripts/       pc-sync.sh · project-activity.sh
 ```

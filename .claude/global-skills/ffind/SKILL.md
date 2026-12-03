@@ -32,7 +32,13 @@ The argument is the name: $ARGUMENTS
 - Older activity: run the script with a bigger count, e.g. `… "My App" 60`.
 
 ## While working
-Before proposing a design, grep the project's `decisions.md` / `findings.md` / `bugs.md` for the topic, in case it was already decided, measured or ruled out.
+- Before proposing a design, grep the project's `decisions.md` / `findings.md` / `bugs.md` for the topic, in case it was already decided, measured or ruled out.
+- **When the session builds something:**
+  - "what's next" / "do it automated" → the `nnext` skill;
+  - "native" / "run it like last time" → the `nnative` skill;
+  - brainstorm, spec or plan with the owner answering → superpowers as usual.
+
+  Before any of them, read `$VAULT/Knowledge/how-i-build-a-feature.md` once: the frame and the project exceptions.
 
 ## Vault search (the name is not a project)
 Grep note titles and contents under `$VAULT` (skip `.obsidian/` and `.claude/`), and try related terms if there are few hits. Return each hit with its folder, note type and a short relevant excerpt, grouped by type when there are many. Then offer to open any of them.

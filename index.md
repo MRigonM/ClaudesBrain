@@ -25,6 +25,9 @@ Catalog of every note in the vault, by folder. Read it to locate a note, not at 
 | [[Projects/projects]] | Project name table for `/ffind` and `/ssave` |
 
 ## Knowledge
+| File | Purpose |
+|---|---|
+| [[Knowledge/how-i-build-a-feature]] | The build workflow: guided (superpowers) and automated (`/nnext`), why `/nnative` is Haiku per task + one fresh Opus review, per-project exceptions |
 
 ## Dev Logs
 
