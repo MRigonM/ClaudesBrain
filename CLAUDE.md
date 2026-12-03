@@ -14,7 +14,8 @@ It is driven by three skills (masters in `.claude/global-skills/`, installed on 
 2. Work on the project in the same session (usually started in the project's code folder, not in this vault).
 3. **`/ssave`** at the end → everything is written, committed and pushed.
 
-`/wworld` is occasional, for the big picture. For building, two more skills (they need the **superpowers** plugin):
+`/wworld` is occasional, for the big picture. For building, three more skills (they need the **superpowers** plugin):
+- **`/huge-brainstorming`**: designs a whole new project or module wide first → a general spec ending in small build steps, reviewed by fresh Opus agents in two rounds; resumable across sessions.
 - **`/nnext`**: automated. It takes the next step of a project's general spec through an Opus pair brainstorm → spec → fresh Opus review → plan → fresh Opus review → `/nnative`.
 - **`/nnative`**: runs an approved plan with a Haiku agent per task; Claude checks each one; one fresh Opus reviews the branch; nothing is merged without the owner.
 

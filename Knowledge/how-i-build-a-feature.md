@@ -29,6 +29,20 @@ Requires the **superpowers** plugin for Claude Code (brainstorming, writing-plan
 
 Bugs: `superpowers:systematic-debugging`.
 
+## Designing a whole project or module → `/huge-brainstorming`
+Before any steps exist, a new project (or a new module of one) is designed **wide first**:
+- goals first;
+- sources (a reference system, documents, code);
+- keep/drop tables area by area, each row with a recommendation and one question;
+- one general spec ending in **numbered small build steps**;
+- two review rounds by **fresh** Opus agents;
+- owner questions in one batch;
+- handover to `/nnext`.
+
+Progress is saved in the draft, so it can run over several sessions. A **new module** starts from the project's general spec instead of goals and sources.
+- **Why goals first:** architecture decided before the goals are known tends to be reversed once they are.
+- **Why steps, not milestones:** small steps can each get their own spec, plan and review; milestones turn into big plans.
+
 ## Automated mode → `/nnext`
 For a project with a **general spec** (one design of the whole project, broken into steps, usually from an early big brainstorm). Name its path in the project's `state.md` under Standing rules.
 - "what do we have next?" → Claude names the step and explains it.

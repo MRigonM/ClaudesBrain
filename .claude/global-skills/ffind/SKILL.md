@@ -36,6 +36,7 @@ The argument is the name: $ARGUMENTS
 - **When the session builds something:**
   - "what's next" / "do it automated" → the `nnext` skill;
   - "native" / "run it like last time" → the `nnative` skill;
+  - designing a whole new project or module → the `huge-brainstorming` skill;
   - brainstorm, spec or plan with the owner answering → superpowers as usual.
 
   Before any of them, read `$VAULT/Knowledge/how-i-build-a-feature.md` once: the frame and the project exceptions.
